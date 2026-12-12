@@ -42,6 +42,23 @@
   .hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff}
   .badge.confirm{background:#22c55e;color:#052e16}
+  .font-btn{margin-left:auto;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42);color:#fff;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer}
+  .font-btn.on{background:#fff;color:var(--navy)}
+  body.big-font .card-title{font-size:19px}
+  body.big-font .alert-box p,
+  body.big-font .step .desc,
+  body.big-font .meal-box,
+  body.big-font .bullet li,
+  body.big-font .pack-item,
+  body.big-font .phrase .ko,
+  body.big-font .stop-desc{font-size:16.5px;line-height:1.65}
+  body.big-font .step .place,
+  body.big-font .stop-name{font-size:17.5px}
+  .calc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .calc-row input{flex:1;min-width:120px;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:16px;font-weight:700;font-family:inherit}
+  .calc-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .calc-chip{border:1px solid var(--line);background:var(--surface-soft);color:var(--navy);font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer}
+  .calc-res{margin-top:10px;background:var(--amber-bg);border:1px solid #f4c997;border-radius:11px;padding:10px 12px;font-size:16px;font-weight:800;color:#8c460c}
   .hero h1{margin:12px 0 6px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
   .hero-sub{font-size:14px;color:rgba(255,255,255,.86);margin:0}
   .hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -164,6 +181,7 @@
     <div class="hero-top">
       <span class="badge confirm">❄️ 2026 겨울 가족 여행</span>
       <span class="badge">🇯🇵 일본 북해도 · 3박 4일</span>
+      <button class="font-btn" id="font-toggle-btn" type="button">가+ 글씨 크게</button>
     </div>
     <h1>북해도 가족 여행 안내서</h1>
     <p class="hero-sub">2026년 12월 17일(목) ~ 12월 20일(일) · 삿포로 · 비에이 · 오타루 · 도카치가와</p>
@@ -471,6 +489,30 @@
         <input type="text" id="pack-add-input" placeholder="직접 챙길 준비물 입력 (예: 세면도구, 상비약)">
         <button type="submit">추가</button>
       </form>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">💴 엔화 → 원화 간단 계산기</h2>
+      <div class="calc-row">
+        <input type="number" id="jpy-input" inputmode="numeric" placeholder="엔화 입력 (예: 1500)" value="1000">
+        <span style="font-size:13.5px;font-weight:700;color:var(--muted)">100엔 ≈ <input type="number" id="rate-input" value="900" style="width:62px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;font-weight:700;text-align:center">원</span>
+      </div>
+      <div class="calc-presets">
+        <button type="button" class="calc-chip" data-jpy="500">500엔</button>
+        <button type="button" class="calc-chip" data-jpy="1000">1,000엔</button>
+        <button type="button" class="calc-chip" data-jpy="3000">3,000엔</button>
+        <button type="button" class="calc-chip" data-jpy="5500">5,500엔 (면세 기준)</button>
+      </div>
+      <div class="calc-res" id="krw-output">1,000엔 ≈ 약 9,000원</div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🛫 일본 입국 · 면세 · 수하물 꿀팁</h2>
+      <ul class="bullet">
+        <li><strong>Visit Japan Web QR:</strong> 출국 전 미리 등록해 QR 화면을 <strong>사진으로 캡처</strong>해 두면 공항 입국심사가 훨씬 빨라요.</li>
+        <li><strong>쇼핑 면세(Tax-Free):</strong> 1회 <strong>5,500엔 이상</strong> 구매 시 <strong>실물 여권</strong>을 보여주면 세금(10%)을 뺄 수 있어요.</li>
+        <li><strong>수하물 분리:</strong> <strong>보조배터리·전자담배</strong>는 꼭 기내 가방에, <strong>화장품·크림·100ml 초과 액체류</strong>는 위탁 캐리어에 넣어야 해요!</li>
+      </ul>
     </div>
 
     <div class="card">
@@ -911,6 +953,37 @@ document.getElementById('pack-add-form').addEventListener('submit', e => {
 });
 
 renderPackList();
+
+// Big font toggle for parents
+const fontBtn = document.getElementById('font-toggle-btn');
+function applyBigFont(on){
+  document.body.classList.toggle('big-font', on);
+  fontBtn.classList.toggle('on', on);
+  fontBtn.textContent = on ? '가- 기본 글씨' : '가+ 글씨 크게';
+}
+applyBigFont(localStorage.getItem('hk_big_font') === '1');
+fontBtn.addEventListener('click', () => {
+  const next = !document.body.classList.contains('big-font');
+  localStorage.setItem('hk_big_font', next ? '1' : '0');
+  applyBigFont(next);
+});
+
+// JPY -> KRW quick calculator
+const jpyInp = document.getElementById('jpy-input');
+const rateInp = document.getElementById('rate-input');
+const krwOut = document.getElementById('krw-output');
+function calcJpy(){
+  const j = Number(jpyInp.value || 0);
+  const r = Number(rateInp.value || 900);
+  const krw = Math.round((j / 100) * r);
+  krwOut.textContent = j.toLocaleString() + '엔 ≈ 약 ' + krw.toLocaleString() + '원';
+}
+jpyInp.addEventListener('input', calcJpy);
+rateInp.addEventListener('input', calcJpy);
+document.querySelectorAll('.calc-chip').forEach(ch => {
+  ch.addEventListener('click', () => { jpyInp.value = ch.dataset.jpy; calcJpy(); });
+});
+calcJpy();
 </script>
 </body>
 </html>
