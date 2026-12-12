@@ -189,6 +189,7 @@
       <div class="pill">✈️ 이스타항공 (인천 ↔ 삿포로)</div>
       <div class="pill">♨️ 온천 2박 + 시내스파 1박</div>
       <div class="pill">🦀 게 뷔페 · 일루미네이션</div>
+      <div class="pill" id="hero-rate-pill" style="cursor:pointer" onclick="openTab('calc')">💴 100엔 ≈ 900원</div>
     </div>
   </div>
 </header>
@@ -865,6 +866,12 @@ calcJpy();
 
 // Live JPY -> KRW rate (every 15 minutes on web / GitHub Pages)
 const rateStatusEl = document.getElementById('rate-status');
+const heroRateEl = document.getElementById('hero-rate-pill');
+function syncHeroRate(per100){
+  if(heroRateEl) heroRateEl.textContent = '💴 100엔 ≈ ' + Number(per100 || 900).toLocaleString() + '원';
+}
+rateInp.addEventListener('input', () => syncHeroRate(rateInp.value));
+
 async function fetchJpyRate(){
   try{
     const res = await fetch('https://open.er-api.com/v6/latest/JPY');
@@ -875,6 +882,7 @@ async function fetchJpyRate(){
       const per100 = Math.round(krwPer1 * 100);
       rateInp.value = per100;
       calcJpy();
+      syncHeroRate(per100);
       const now = new Date();
       const hh = String(now.getHours()).padStart(2,'0');
       const mm = String(now.getMinutes()).padStart(2,'0');
