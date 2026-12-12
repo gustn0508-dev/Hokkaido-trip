@@ -66,8 +66,8 @@
 
   /* Sticky Top Tabs */
   .tabs-wrap{position:sticky;top:0;z-index:20;background:rgba(244,246,250,.94);backdrop-filter:blur(10px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-  .tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 2px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 4px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
   .tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 4px 12px rgba(27,54,93,.22)}
 
   /* Interactive Route Map */
@@ -200,6 +200,7 @@
       <button class="tab-btn" data-tab="map">🗓️ 일정·동선</button>
       <button class="tab-btn" data-tab="stay">♨️ 숙소·식사</button>
       <button class="tab-btn" data-tab="prep">🧳 준비물</button>
+      <button class="tab-btn" data-tab="lang">🇯🇵 간단 일본어</button>
       <button class="tab-btn" data-tab="calc">💴 계산기</button>
     </nav>
   </div>
@@ -360,7 +361,10 @@
         <button type="submit">추가</button>
       </form>
     </div>
+  </section>
 
+  <!-- TAB 5: SIMPLE JAPANESE -->
+  <section id="tab-lang" class="panel">
     <div class="card">
       <h2 class="card-title">🇯🇵 편의점·식당·여행 간단 일본어</h2>
       <div class="phrase"><div><div class="ko">저기요 / 죄송합니다</div></div><div><div class="jp">すみません</div><div class="pr">스미마센</div></div></div>
