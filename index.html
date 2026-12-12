@@ -66,8 +66,8 @@
 
   /* Sticky Top Tabs */
   .tabs-wrap{position:sticky;top:0;z-index:20;background:rgba(244,246,250,.94);backdrop-filter:blur(10px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-  .tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 2px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 4px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
   .tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 4px 12px rgba(27,54,93,.22)}
 
   /* Interactive Route Map */
@@ -201,6 +201,7 @@
       <button class="tab-btn" data-tab="map">🗺️ 동선지도</button>
       <button class="tab-btn" data-tab="stay">♨️ 숙소·식사</button>
       <button class="tab-btn" data-tab="prep">🧳 준비물</button>
+      <button class="tab-btn" data-tab="calc">💴 계산기</button>
     </nav>
   </div>
 </div>
@@ -492,17 +493,6 @@
     </div>
 
     <div class="card">
-      <h2 class="card-title">💴 엔화 → 원화 계산기</h2>
-      <div class="calc-row">
-        <input type="number" id="jpy-input" inputmode="numeric" placeholder="엔화 금액을 직접 입력하세요 (예: 480)">
-        <button type="button" id="jpy-clear" style="border:1px solid var(--line);background:var(--surface-soft);color:var(--navy);font-size:13px;font-weight:700;padding:10px 12px;border-radius:11px;cursor:pointer">지우기</button>
-      </div>
-      <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--muted)">적용 환율: 100엔 ≈ <input type="number" id="rate-input" value="900" style="width:62px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;font-weight:700;text-align:center">원</div>
-      <div class="calc-res" id="krw-output">엔화 금액을 입력하면 원화로 바로 계산돼요</div>
-      <div id="rate-status" style="margin-top:6px;font-size:12px;color:var(--muted)">기본 환율 적용 (웹페이지에서 15분마다 자동 갱신)</div>
-    </div>
-
-    <div class="card">
       <h2 class="card-title">🛫 일본 입국 · 면세 · 수하물 꿀팁</h2>
       <ul class="bullet">
         <li><strong>Visit Japan Web QR:</strong> 출국 전 미리 등록해 QR 화면을 <strong>사진으로 캡처</strong>해 두면 공항 입국심사가 훨씬 빨라요.</li>
@@ -534,6 +524,20 @@
       <div class="phrase"><div><div class="ko">봉투 주세요 (유료)</div></div><div><div class="jp">ふくろください</div><div class="pr">후쿠로 쿠다사이</div></div></div>
       <div class="phrase"><div><div class="ko">화장실 어디예요?</div></div><div><div class="jp">トイレはどこですか</div><div class="pr">토이레와 도코 데스카</div></div></div>
       <div class="phrase"><div><div class="ko">사진 좀 찍어 주실 수 있나요?</div></div><div><div class="jp">写真撮ってもらえますか</div><div class="pr">샤신 톳테 모라에마스카</div></div></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: CURRENCY CALCULATOR -->
+  <section id="tab-calc" class="panel">
+    <div class="card">
+      <h2 class="card-title">💴 엔화 → 원화 계산기</h2>
+      <div class="calc-row">
+        <input type="number" id="jpy-input" inputmode="numeric" placeholder="엔화 금액을 직접 입력하세요 (예: 480)">
+        <button type="button" id="jpy-clear" style="border:1px solid var(--line);background:var(--surface-soft);color:var(--navy);font-size:13px;font-weight:700;padding:10px 12px;border-radius:11px;cursor:pointer">지우기</button>
+      </div>
+      <div style="margin-top:10px;font-size:13.5px;font-weight:700;color:var(--muted)">적용 환율: 100엔 ≈ <input type="number" id="rate-input" value="900" style="width:66px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;font-weight:700;text-align:center">원</div>
+      <div class="calc-res" id="krw-output">엔화 금액을 입력하면 원화로 바로 계산돼요</div>
+      <div id="rate-status" style="margin-top:8px;font-size:12.5px;color:var(--muted)">기본 환율 적용 (웹페이지에서 15분마다 자동 갱신)</div>
     </div>
   </section>
 
