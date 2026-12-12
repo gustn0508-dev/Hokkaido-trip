@@ -63,6 +63,9 @@
   .hero-sub{font-size:14px;color:rgba(255,255,255,.86);margin:0}
   .hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:10px;font-size:12.5px;font-weight:600}
+  .hero-rate-bar{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,rgba(251,191,36,.95),rgba(245,158,11,.95));color:#451a03;padding:9px 13px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer;font-weight:800}
+  .hero-rate-bar .rl{font-size:12px;opacity:.9}
+  .hero-rate-bar .rv{font-size:15px;letter-spacing:-.2px}
 
   /* Sticky Top Tabs */
   .tabs-wrap{position:sticky;top:0;z-index:20;background:rgba(244,246,250,.94);backdrop-filter:blur(10px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
@@ -189,7 +192,10 @@
       <div class="pill">✈️ 이스타항공 (인천 ↔ 삿포로)</div>
       <div class="pill">♨️ 온천 2박 + 시내스파 1박</div>
       <div class="pill">🦀 게 뷔페 · 일루미네이션</div>
-      <div class="pill" id="hero-rate-pill" style="cursor:pointer" onclick="openTab('calc')">💴 100엔 ≈ 900원</div>
+    </div>
+    <div class="hero-rate-bar" onclick="openTab('calc')" role="button" tabindex="0">
+      <span class="rl">💴 오늘의 엔화 환율 (계산기 열기 ↗)</span>
+      <span class="rv" id="hero-rate-pill">100엔 ≈ 900원</span>
     </div>
   </div>
 </header>
@@ -868,7 +874,7 @@ calcJpy();
 const rateStatusEl = document.getElementById('rate-status');
 const heroRateEl = document.getElementById('hero-rate-pill');
 function syncHeroRate(per100){
-  if(heroRateEl) heroRateEl.textContent = '💴 100엔 ≈ ' + Number(per100 || 900).toLocaleString() + '원';
+  if(heroRateEl) heroRateEl.textContent = '100엔 ≈ ' + Number(per100 || 900).toLocaleString() + '원';
 }
 rateInp.addEventListener('input', () => syncHeroRate(rateInp.value));
 
