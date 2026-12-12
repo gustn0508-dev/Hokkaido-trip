@@ -194,7 +194,10 @@
       <div class="pill">🦀 게 뷔페 · 일루미네이션</div>
     </div>
     <div class="hero-rate-bar" onclick="openTab('calc')" role="button" tabindex="0">
-      <span class="rl">💴 오늘의 엔화 환율 (계산기 열기 ↗)</span>
+      <div>
+        <div class="rl">💴 오늘의 엔화 환율 (계산기 열기 ↗)</div>
+        <div id="hero-rate-sub" style="font-size:11px;opacity:.78;margin-top:2px">15분마다 자동 갱신</div>
+      </div>
       <span class="rv" id="hero-rate-pill">100엔 ≈ 900원</span>
     </div>
   </div>
@@ -873,10 +876,15 @@ calcJpy();
 // Live JPY -> KRW rate (every 15 minutes on web / GitHub Pages)
 const rateStatusEl = document.getElementById('rate-status');
 const heroRateEl = document.getElementById('hero-rate-pill');
+const heroRateSubEl = document.getElementById('hero-rate-sub');
 function syncHeroRate(per100){
   if(heroRateEl) heroRateEl.textContent = '100엔 ≈ ' + Number(per100 || 900).toLocaleString() + '원';
 }
 rateInp.addEventListener('input', () => syncHeroRate(rateInp.value));
+
+function fmtHHMM(dt){
+  return String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0');
+}
 
 async function fetchJpyRate(){
   try{
@@ -890,11 +898,13 @@ async function fetchJpyRate(){
       calcJpy();
       syncHeroRate(per100);
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2,'0');
-      const mm = String(now.getMinutes()).padStart(2,'0');
-      rateStatusEl.textContent = '🟢 실시간 환율 반영됨 (100엔 ≈ ' + per100.toLocaleString() + '원 · ' + hh + ':' + mm + ' 갱신, 15분 주기)';
+      const next = new Date(now.getTime() + 15 * 60 * 1000);
+      const tNow = fmtHHMM(now), tNext = fmtHHMM(next);
+      if(heroRateSubEl) heroRateSubEl.textContent = tNow + ' 갱신 · 다음 갱신 ' + tNext;
+      rateStatusEl.textContent = '🟢 실시간 환율 반영됨 (' + tNow + ' 갱신 · 다음 갱신 ' + tNext + ', 15분 주기)';
     }
   }catch(_){
+    if(heroRateSubEl) heroRateSubEl.textContent = '기본 환율 적용 · 웹에서 15분 자동 갱신';
     rateStatusEl.textContent = '기본 환율(100엔=900원) 적용 중 · 직접 수정 가능';
   }
 }
