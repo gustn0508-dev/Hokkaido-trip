@@ -363,7 +363,10 @@
   <section id="tab-prep" class="panel">
     <div class="card">
       <h2 class="card-title">🧳 가족 짐 싸기 체크리스트</h2>
-      <div style="font-size:13.5px;font-weight:700;color:var(--ok)" id="pack-stat">0 / 9 준비 완료</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div style="font-size:13.5px;font-weight:700;color:var(--ok)" id="pack-stat">0 / 9 준비 완료</div>
+        <button type="button" id="pack-restore-btn" style="display:none;border:1px solid var(--line);background:var(--surface-soft);color:var(--muted);font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:8px;cursor:pointer">기본 항목 복원</button>
+      </div>
       <div class="progress-bar"><div class="progress-fill" id="pack-fill"></div></div>
       <div id="pack-list"></div>
       <form class="pack-add" id="pack-add-form">
@@ -755,24 +758,37 @@ function getCustomItems(){
 function saveCustomItems(arr){
   localStorage.setItem('hk_pack_custom', JSON.stringify(arr));
 }
+function getHiddenIds(){
+  try{ return JSON.parse(localStorage.getItem('hk_pack_hidden') || '[]'); }
+  catch(_){ return []; }
+}
+function saveHiddenIds(arr){
+  localStorage.setItem('hk_pack_hidden', JSON.stringify(arr));
+}
 
 function updateProgress(){
+  const hidden = getHiddenIds();
+  const visibleDefaults = PACK_ITEMS.filter(it => !hidden.includes(it.id));
   const custom = getCustomItems();
-  const total = PACK_ITEMS.length + custom.length;
+  const total = visibleDefaults.length + custom.length;
   let done = 0;
-  PACK_ITEMS.forEach(it => {
+  visibleDefaults.forEach(it => {
     if (localStorage.getItem('hk_pack_' + it.id) === '1') done++;
   });
   custom.forEach(it => { if(it.done) done++; });
   document.getElementById('pack-stat').textContent = done + ' / ' + total + ' 준비 완료';
   document.getElementById('pack-fill').style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+  const restBtn = document.getElementById('pack-restore-btn');
+  if(restBtn) restBtn.style.display = hidden.length ? 'inline-block' : 'none';
 }
 
 function renderPackList(){
   listEl.innerHTML = '';
+  const hidden = getHiddenIds();
   PACK_ITEMS.forEach(it => {
+    if(hidden.includes(it.id)) return;
     const checked = localStorage.getItem('hk_pack_' + it.id) === '1';
-    const row = document.createElement('label');
+    const row = document.createElement('div');
     row.className = 'pack-item' + (checked ? ' done' : '');
     const cb = document.createElement('input');
     cb.type = 'checkbox';
@@ -784,8 +800,21 @@ function renderPackList(){
     });
     const txt = document.createElement('span');
     txt.innerHTML = it.label + '<span class="pack-sub">' + it.sub + '</span>';
+    txt.style.cursor = 'pointer';
+    txt.addEventListener('click', () => cb.click());
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'pack-del';
+    del.textContent = '삭제';
+    del.addEventListener('click', () => {
+      const h = getHiddenIds();
+      if(!h.includes(it.id)) h.push(it.id);
+      saveHiddenIds(h);
+      renderPackList();
+    });
     row.appendChild(cb);
     row.appendChild(txt);
+    row.appendChild(del);
     listEl.appendChild(row);
   });
 
@@ -824,6 +853,11 @@ function renderPackList(){
   });
   updateProgress();
 }
+
+document.getElementById('pack-restore-btn').addEventListener('click', () => {
+  saveHiddenIds([]);
+  renderPackList();
+});
 
 document.getElementById('pack-add-form').addEventListener('submit', e => {
   e.preventDefault();
