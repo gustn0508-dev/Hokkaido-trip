@@ -492,18 +492,13 @@
     </div>
 
     <div class="card">
-      <h2 class="card-title">💴 엔화 → 원화 간단 계산기</h2>
+      <h2 class="card-title">💴 엔화 → 원화 계산기</h2>
       <div class="calc-row">
-        <input type="number" id="jpy-input" inputmode="numeric" placeholder="엔화 입력 (예: 1500)" value="1000">
-        <span style="font-size:13.5px;font-weight:700;color:var(--muted)">100엔 ≈ <input type="number" id="rate-input" value="900" style="width:62px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;font-weight:700;text-align:center">원</span>
+        <input type="number" id="jpy-input" inputmode="numeric" placeholder="엔화 금액을 직접 입력하세요 (예: 480)">
+        <button type="button" id="jpy-clear" style="border:1px solid var(--line);background:var(--surface-soft);color:var(--navy);font-size:13px;font-weight:700;padding:10px 12px;border-radius:11px;cursor:pointer">지우기</button>
       </div>
-      <div class="calc-presets">
-        <button type="button" class="calc-chip" data-jpy="500">500엔</button>
-        <button type="button" class="calc-chip" data-jpy="1000">1,000엔</button>
-        <button type="button" class="calc-chip" data-jpy="3000">3,000엔</button>
-        <button type="button" class="calc-chip" data-jpy="5500">5,500엔 (면세 기준)</button>
-      </div>
-      <div class="calc-res" id="krw-output">1,000엔 ≈ 약 9,000원</div>
+      <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--muted)">적용 환율: 100엔 ≈ <input type="number" id="rate-input" value="900" style="width:62px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;font-weight:700;text-align:center">원</div>
+      <div class="calc-res" id="krw-output">엔화 금액을 입력하면 원화로 바로 계산돼요</div>
       <div id="rate-status" style="margin-top:6px;font-size:12px;color:var(--muted)">기본 환율 적용 (웹페이지에서 15분마다 자동 갱신)</div>
     </div>
 
@@ -974,16 +969,19 @@ const jpyInp = document.getElementById('jpy-input');
 const rateInp = document.getElementById('rate-input');
 const krwOut = document.getElementById('krw-output');
 function calcJpy(){
-  const j = Number(jpyInp.value || 0);
+  const raw = jpyInp.value.trim();
+  if(!raw){
+    krwOut.textContent = '엔화 금액을 입력하면 원화로 바로 계산돼요';
+    return;
+  }
+  const j = Number(raw);
   const r = Number(rateInp.value || 900);
   const krw = Math.round((j / 100) * r);
   krwOut.textContent = j.toLocaleString() + '엔 ≈ 약 ' + krw.toLocaleString() + '원';
 }
 jpyInp.addEventListener('input', calcJpy);
 rateInp.addEventListener('input', calcJpy);
-document.querySelectorAll('.calc-chip').forEach(ch => {
-  ch.addEventListener('click', () => { jpyInp.value = ch.dataset.jpy; calcJpy(); });
-});
+document.getElementById('jpy-clear').addEventListener('click', () => { jpyInp.value = ''; calcJpy(); jpyInp.focus(); });
 calcJpy();
 
 // Live JPY -> KRW rate (every 15 minutes on web / GitHub Pages)
