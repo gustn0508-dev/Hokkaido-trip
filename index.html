@@ -86,7 +86,7 @@
   .stop-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .stop-num{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
   .stop-name{font-size:15px;font-weight:800;color:var(--ink)}
-  .stop-time{font-size:12px;font-weight:700;color:var(--muted);margin-left:auto}
+  .stop-time{font-size:13px;font-weight:800;color:#0369a1;background:#e0f2fe;border:1px solid #7dd3fc;padding:3px 9px;border-radius:8px;margin-left:auto}
   .stop-desc{font-size:13.5px;color:var(--muted);margin-top:5px}
   .meal-chip{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 9px;border-radius:8px;font-size:12.5px;font-weight:800;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
   .meal-chip.free{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
@@ -135,7 +135,7 @@
   .step{position:relative;padding-left:18px;margin-bottom:14px;border-left:2.5px solid #cbd5e1}
   .step::before{content:"";position:absolute;left:-7px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--navy);border:2px solid #fff}
   .step .place{font-size:15.5px;font-weight:800;color:var(--ink)}
-  .step .move{display:inline-block;font-size:12px;font-weight:700;color:var(--amber);background:var(--amber-bg);padding:2px 7px;border-radius:6px;margin:3px 0}
+  .step .move{display:inline-block;font-size:13.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0284c7,#0ea5e9);padding:4px 10px;border-radius:8px;margin:4px 0;box-shadow:0 2px 6px rgba(14,165,233,.28)}
   .step .desc{font-size:14px;color:var(--muted);margin-top:3px}
 
   .meal-box{background:var(--surface-soft);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
@@ -713,11 +713,11 @@ function renderMap(){
       routesEl.appendChild(line);
       routesEl.appendChild(hitLine);
 
-      // When zoomed in, show travel time pill midway on the road
+      // When zoomed in, show bright, high-contrast travel time pill midway on the road
       if(isZoomed && b.move){
         const mx = (a.x + b.x) / 2;
         const my = (a.y + b.y) / 2;
-        drawPill(routesEl, mx, my, b.move, '#ffffff', DAY_COLORS[d], DAY_COLORS[d], sc, 8);
+        drawPill(routesEl, mx, my, '🚌 ' + b.move, DAY_COLORS[d], '#ffffff', '#ffffff', sc, 10);
       }
     }
   });
