@@ -66,8 +66,8 @@
 
   /* Sticky Top Tabs */
   .tabs-wrap{position:sticky;top:0;z-index:20;background:rgba(244,246,250,.94);backdrop-filter:blur(10px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 4px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 2px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
   .tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 4px 12px rgba(27,54,93,.22)}
 
   /* Interactive Route Map */
@@ -197,8 +197,7 @@
   <div class="wrap">
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="overview">📋 한눈에</button>
-      <button class="tab-btn" data-tab="schedule">🗓️ 일정표</button>
-      <button class="tab-btn" data-tab="map">🗺️ 동선지도</button>
+      <button class="tab-btn" data-tab="map">🗓️ 일정·동선</button>
       <button class="tab-btn" data-tab="stay">♨️ 숙소·식사</button>
       <button class="tab-btn" data-tab="prep">🧳 준비물</button>
       <button class="tab-btn" data-tab="calc">💴 계산기</button>
@@ -209,15 +208,22 @@
 <main class="wrap">
   <!-- TAB 1: OVERVIEW -->
   <section id="tab-overview" class="panel active">
-    <div class="alert-box">
-      <div class="t">⏰ 첫날 공항 집결 안내</div>
-      <p><strong>일시:</strong> 2026.12.17(목) <strong>오전 6:30</strong></p>
-      <p><strong>장소:</strong> 인천국제공항 제1터미널(T1) 3층 <strong>A카운터 앞</strong></p>
-      <p><strong>인솔자 연락처:</strong> 김태훈</p>
-      <div class="tel-row">
-        <a class="tel-btn" href="tel:01075811246">📞 한국 010-7581-1246</a>
-        <a class="tel-btn" href="tel:+818068189004">📞 일본 080-6818-9004</a>
+    <div class="alert-box" style="padding:12px 14px">
+      <div class="t" style="margin-bottom:4px">⏰ 첫날 공항 집결 · 인솔 안내</div>
+      <p style="margin:2px 0;font-size:13.5px"><strong>12.17(목) 06:30</strong> · 인천공항 제1터미널(T1) 3층 <strong>A카운터 앞</strong></p>
+      <div class="tel-row" style="margin-top:6px;align-items:center">
+        <span style="font-size:13px;font-weight:700;color:#7a3e0d">김태훈 담당:</span>
+        <a class="tel-btn" style="padding:5px 9px;font-size:12px" href="tel:01075811246">📞 010-7581-1246</a>
+        <a class="tel-btn" style="padding:5px 9px;font-size:12px" href="tel:+818068189004">📞 일본 080-6818-9004</a>
       </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🛂 2026 변경 면세 기준 (중요!)</h2>
+      <ul class="bullet" style="font-size:13.5px;line-height:1.6">
+        <li><strong>일본 면세(26.11월~ 리펀드 방식):</strong> 매장에서 먼저 세금 포함 결제(세전 <strong>5,000엔</strong> 이상 · 10% 품목 5,500엔) 후, <strong>치토세 공항에서 짐 부치기 전</strong> 면세 단말기에 여권 스캔해야 환급돼요! (소모품 특수봉투·50만엔 상한 폐지)</li>
+        <li><strong>한국 입국 면세 한도:</strong> 1인 기본 <strong>$800</strong> + 별도(<strong>술 2L·$400 이하</strong>, 담배 1보루, 향수 100ml)</li>
+      </ul>
     </div>
 
     <div class="card">
@@ -247,7 +253,7 @@
     </div>
   </section>
 
-  <!-- TAB 2: ROUTE MAP -->
+  <!-- TAB 2: UNIFIED SCHEDULE + ROUTE MAP -->
   <section id="tab-map" class="panel">
     <div class="day-pills" id="map-day-pills">
       <button class="day-pill active" data-mday="1">1일차 (12/17)</button>
@@ -292,140 +298,11 @@
           <g id="map-pins"></g>
         </svg>
       </div>
-      <div class="map-tip">지도 위 번호 핀이나 아래 목록을 누르면 이동·식사 위치를 자세히 볼 수 있어요</div>
+      <div class="map-tip">핀을 누르면 아래 해당 일정으로 바로 표시돼요</div>
     </div>
 
     <div class="stop-list" id="map-stop-list"></div>
-  </section>
-
-  <!-- TAB 3: SCHEDULE -->
-  <section id="tab-schedule" class="panel">
-    <div class="day-pills">
-      <button class="day-pill active" data-day="1">1일차 (12/17 목)</button>
-      <button class="day-pill" data-day="2">2일차 (12/18 금)</button>
-      <button class="day-pill" data-day="3">3일차 (12/19 토)</button>
-      <button class="day-pill" data-day="4">4일차 (12/20 일)</button>
-    </div>
-
-    <!-- DAY 1 -->
-    <div class="card day-card active" data-day-card="1">
-      <div class="day-head">
-        <h3>1일차 · 12월 17일(목)</h3>
-        <span class="day-route">인천 → 치토세 → 시코츠 → 도카치</span>
-      </div>
-      <div class="step">
-        <div class="place">🛫 인천공항 출발 & 삿포로 도착</div>
-        <div class="desc">06:30 인천 T1 3층 A카운터 미팅 → 09:10 ZE625 출발 → 11:40 치토세 공항 도착</div>
-      </div>
-      <div class="step">
-        <div class="place">💧 시코츠 호수</div>
-        <div class="move">이동 약 45분</div>
-        <div class="desc">일본 청정수질 1위로 꼽히는 맑고 투명한 대형 칼데라 호수 산책</div>
-      </div>
-      <div class="step">
-        <div class="place">♨️ 도카치가와 온천 체크인 & 모르온천</div>
-        <div class="move">이동 약 3시간</div>
-        <div class="desc">전 세계 단 두 곳뿐인 식물성 '모르온천'(미인온천)에서 저녁 온천욕 & 휴식</div>
-      </div>
-      <div class="meal-box">
-        <div class="meal-row"><strong>조식</strong> <span>불포함</span></div>
-        <div class="meal-row"><strong>중식</strong> <span>삿포로 명물 스프카레 정식</span></div>
-        <div class="meal-row"><strong>석식</strong> <span>호텔 뷔페식</span></div>
-      </div>
-      <div class="hotel-bar">🏨 숙소: 호텔 다이헤이겐 (☎ 015-546-2121)</div>
-      <button class="jump-map-btn" data-jump-day="1">🗺️ 1일차 동선 지도에서 보기</button>
-    </div>
-
-    <!-- DAY 2 -->
-    <div class="card day-card" data-day-card="2">
-      <div class="day-head">
-        <h3>2일차 · 12월 18일(금)</h3>
-        <span class="day-route">도카치 → 오비히로 → 후라노 → 비에이 → 아사히카와</span>
-      </div>
-      <div class="step">
-        <div class="place">🍰 오비히로 (류게츠 스위트피아 & 자작나무 숲길)</div>
-        <div class="move">이동 약 20분</div>
-        <div class="desc">1947년 창업 오비히로 2대 과자점 & 겨울 설경 자작나무 가로수길</div>
-      </div>
-      <div class="step">
-        <div class="place">🚂 후라노 (이쿠토라 역 & 캄파나 롯카테이)</div>
-        <div class="move">이동 약 1시간</div>
-        <div class="desc">영화 '철도원' 촬영지 간이역과 다이세츠 산맥이 보이는 통창 뷰 카페</div>
-      </div>
-      <div class="step">
-        <div class="place">💙 비에이 (청의 호수 · 흰수염폭포 · 패치워크의 길)</div>
-        <div class="move">이동 약 40분</div>
-        <div class="desc">코발트빛 '아오이이케', 겨울에도 얼지 않는 에메랄드빛 폭포, 설원 언덕 감상</div>
-      </div>
-      <div class="step">
-        <div class="place">🛍️ 아사히카와 이온몰 자유식 & 스파 휴식</div>
-        <div class="move">이동 약 30분</div>
-        <div class="desc">JR 아사히카와역 직결 쇼핑몰에서 자유 저녁 식사 후 호텔 스파 휴식</div>
-      </div>
-      <div class="meal-box">
-        <div class="meal-row"><strong>조식</strong> <span>호텔식</span></div>
-        <div class="meal-row"><strong>중식</strong> <span>함바그 정식</span></div>
-        <div class="meal-row"><strong>석식</strong> <span>이온몰 자유식</span></div>
-      </div>
-      <div class="hotel-bar">🏨 숙소: 아트 호텔 아사히카와 (☎ 016-625-8811)</div>
-      <button class="jump-map-btn" data-jump-day="2">🗺️ 2일차 동선 지도에서 보기</button>
-    </div>
-
-    <!-- DAY 3 -->
-    <div class="card day-card" data-day-card="3">
-      <div class="day-head">
-        <h3>3일차 · 12월 19일(토)</h3>
-        <span class="day-route">아사히카와 → 오타루 → 삿포로 → 치토세</span>
-      </div>
-      <div class="step">
-        <div class="place">🎵 오타루 (운하 · 오르골당 · 유리공예 · 디저트 거리)</div>
-        <div class="move">이동 약 2시간 15분</div>
-        <div class="desc">오타루 운하 산책, 세계 각국 오르골당, 기타이치가라스, 르타오·롯카테이 디저트 시식</div>
-      </div>
-      <div class="step">
-        <div class="place">✨ 삿포로 (시계탑 차창 · 오도리 공원 일루미네이션)</div>
-        <div class="move">이동 약 50분</div>
-        <div class="desc">화이트 일루미네이션 & 뮌헨 크리스마스 마켓(11/20~12/25) 시즌 분위기 만끽!</div>
-      </div>
-      <div class="step">
-        <div class="place">🦀 특식: 게 뷔페 + 샤브샤브 + 주류 무제한 (60분)</div>
-        <div class="desc">즈와이가니(대게 다리), 샤브샤브, 삿포로 맥주·하이볼·와인·음료 무제한!</div>
-      </div>
-      <div class="step">
-        <div class="place">🍜 도미인 치토세 체크인 & 무료 야식/온천</div>
-        <div class="move">이동 약 1시간</div>
-        <div class="desc">2026년 6월 오픈 신상 호텔! 천연온천 후 무료 소유라멘(21:30~23:00) 꼭 챙기기</div>
-      </div>
-      <div class="meal-box">
-        <div class="meal-row"><strong>조식</strong> <span>호텔식</span></div>
-        <div class="meal-row"><strong>중식</strong> <span>카이센동 + 우동 정식</span></div>
-        <div class="meal-row"><strong>석식</strong> <span>게 뷔페 + 샤브샤브 + 주류 무제한</span></div>
-      </div>
-      <div class="hotel-bar">🏨 숙소: 도미인 치토세 (☎ 012-329-6050)</div>
-      <button class="jump-map-btn" data-jump-day="3">🗺️ 3일차 동선 지도에서 보기</button>
-    </div>
-
-    <!-- DAY 4 -->
-    <div class="card day-card" data-day-card="4">
-      <div class="day-head">
-        <h3>4일차 · 12월 20일(일)</h3>
-        <span class="day-route">치토세 → 인천</span>
-      </div>
-      <div class="step">
-        <div class="place">🥐 여유로운 호텔 조식 & 공항 이동</div>
-        <div class="move">이동 약 10분</div>
-        <div class="desc">아침 유산균 음료(05:00~10:00) & 조식 후 신치토세 공항으로 편하게 이동</div>
-      </div>
-      <div class="step">
-        <div class="place">🛬 귀국</div>
-        <div class="desc">13:00 ZE626 치토세 출발 → 16:00 인천국제공항 제1터미널 도착</div>
-      </div>
-      <div class="meal-box">
-        <div class="meal-row"><strong>조식</strong> <span>호텔식</span></div>
-        <div class="meal-row"><strong>중·석식</strong> <span>불포함 (기내·공항 자유 이용)</span></div>
-      </div>
-      <button class="jump-map-btn" data-jump-day="4">🗺️ 4일차 동선 지도에서 보기</button>
-    </div>
+    <div id="day-summary-box" style="margin-top:12px"></div>
   </section>
 
   <!-- TAB 3: HOTELS & FOOD -->
@@ -496,7 +373,7 @@
       <h2 class="card-title">🛫 일본 입국 · 면세 · 수하물 꿀팁</h2>
       <ul class="bullet">
         <li><strong>Visit Japan Web QR:</strong> 출국 전 미리 등록해 QR 화면을 <strong>사진으로 캡처</strong>해 두면 공항 입국심사가 훨씬 빨라요.</li>
-        <li><strong>쇼핑 면세(Tax-Free):</strong> 1회 <strong>5,500엔 이상</strong> 구매 시 <strong>실물 여권</strong>을 보여주면 세금(10%)을 뺄 수 있어요.</li>
+        <li><strong>쇼핑 면세(26.11월~ 리펀드 방식):</strong> 세전 <strong>5,000엔(결제 5,500엔)</strong> 이상을 세금 포함 결제 후, 귀국 날 공항에서 <strong>위탁수하물 부치기 전</strong> 면세 단말기로 여권 확인해야 환급!</li>
         <li><strong>수하물 분리:</strong> <strong>보조배터리·전자담배</strong>는 꼭 기내 가방에, <strong>화장품·크림·100ml 초과 액체류</strong>는 위탁 캐리어에 넣어야 해요!</li>
       </ul>
     </div>
@@ -633,6 +510,25 @@ function animateViewBox(targetVb){
   vbAnimFrame = requestAnimationFrame(step);
 }
 
+const DAY_SUMMARY = {
+  1: { hotel:'🏨 숙소: 호텔 다이헤이겐 (☎ 015-546-2121)', meals:'조식 불포함 · 중식 스프카레 · 석식 호텔 뷔페' },
+  2: { hotel:'🏨 숙소: 아트 호텔 아사히카와 (☎ 016-625-8811)', meals:'조식 호텔식 · 중식 함바그 정식 · 석식 이온몰 자유식' },
+  3: { hotel:'🏨 숙소: 도미인 치토세 (☎ 012-329-6050)', meals:'조식 호텔식 · 중식 카이센동+우동 · 석식 게 뷔페+주류 무제한 · 야식 무료 소유라멘' },
+  4: { hotel:'✈️ 귀국: 13:00 ZE626 치토세 출발 → 16:00 인천 T1 도착', meals:'조식 호텔식 · 중·석식 자유 이용' }
+};
+
+function renderDaySummary(d){
+  const box = document.getElementById('day-summary-box');
+  if(!box) return;
+  if(d === 'all'){
+    box.innerHTML = '';
+    return;
+  }
+  const s = DAY_SUMMARY[d];
+  box.innerHTML = '<div class="meal-box"><div class="meal-row"><strong>식사</strong> <span>' + s.meals + '</span></div></div>' +
+    '<div class="hotel-bar">' + s.hotel + '</div>';
+}
+
 function selectMapDay(d){
   if(d !== 'all') lastSingleDay = String(d);
   currentMapDay = d;
@@ -651,6 +547,7 @@ function selectMapDay(d){
   }
   animateViewBox(DAY_VIEWBOX[d] || DAY_VIEWBOX.all);
   renderMap();
+  renderDaySummary(d);
 }
 
 function renderMap(){
