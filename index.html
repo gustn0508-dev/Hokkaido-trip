@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>북해도 가족 여행 · 12/17~20</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="❄️ 북해도 가족 여행 안내서 (12/17~20)">
+<meta property="og:description" content="공항 미팅·일정표·동선 지도·숙소·겨울 준비물까지 한눈에!">
+<meta property="og:image" content="https://gustn0508-dev.github.io/Hokkaido-trip/assets/sapporo.jpg">
+<style>
+  :root{
+    --bg:#f4f6fa;
+    --surface:#ffffff;
+    --surface-soft:#eef3f9;
+    --ink:#142136;
+    --muted:#5a6a82;
+    --line:#dde5f0;
+    --navy:#1b365d;
+    --amber:#b8651b;
+    --amber-bg:#fef4e8;
+    --teal:#0e7490;
+    --teal-bg:#e6f6f9;
+    --ok:#15803d;
+    --ok-bg:#e8f8ee;
+    --shadow:0 6px 20px rgba(20,33,54,.07);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;line-height:1.55}
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg,rgba(13,27,50,.72) 0%,rgba(21,46,82,.56) 55%,rgba(14,30,56,.82) 100%),url('assets/sapporo.jpg') center/cover no-repeat;
+    color:#fff;
+    padding:24px 18px 22px;
+    border-radius:0 0 24px 24px;
+    box-shadow:0 10px 26px rgba(19,39,68,.24);
+  }
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff}
+  .badge.confirm{background:#22c55e;color:#052e16}
+  .hero h1{margin:12px 0 6px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .hero-sub{font-size:14px;color:rgba(255,255,255,.86);margin:0}
+  .hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:10px;font-size:12.5px;font-weight:600}
+
+  /* Sticky Top Tabs */
+  .tabs-wrap{position:sticky;top:0;z-index:20;background:rgba(244,246,250,.94);backdrop-filter:blur(10px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .tab-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 2px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+  .tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 4px 12px rgba(27,54,93,.22)}
+
+  /* Interactive Route Map */
+  .map-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .map-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;margin:8px 0 10px}
+  .leg-item{display:inline-flex;align-items:center;gap:5px;color:var(--ink)}
+  .leg-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .svg-wrap{background:linear-gradient(180deg,#dbeafe 0%,#eff6ff 100%);border:1.5px solid #93c5fd;border-radius:14px;overflow:hidden;position:relative}
+  .svg-wrap svg{width:100%;height:300px;display:block;touch-action:pan-y}
+  .map-ctrl{position:absolute;top:10px;right:10px;z-index:5;display:flex;gap:5px}
+  .map-cbtn{background:rgba(255,255,255,.95);border:1px solid #94a3b8;color:#0f172a;font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
+  .map-tip{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
+  .stop-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .stop-row{background:var(--surface);border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;cursor:pointer;transition:.15s}
+  .stop-row.active{border-color:var(--navy);background:#f8fbff;box-shadow:0 4px 14px rgba(27,54,93,.1)}
+  .stop-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .stop-num{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .stop-name{font-size:15px;font-weight:800;color:var(--ink)}
+  .stop-time{font-size:12px;font-weight:700;color:var(--muted);margin-left:auto}
+  .stop-desc{font-size:13.5px;color:var(--muted);margin-top:5px}
+  .meal-chip{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 9px;border-radius:8px;font-size:12.5px;font-weight:800;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+  .meal-chip.free{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .jump-map-btn{display:inline-flex;align-items:center;gap:5px;margin-top:10px;border:1px solid var(--teal);background:var(--teal-bg);color:var(--teal);font-size:13px;font-weight:800;padding:7px 12px;border-radius:10px;cursor:pointer}
+
+  .panel{display:none;padding-top:14px}
+  .panel.active{display:block}
+
+  /* Cards */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .card-title{margin:0 0 10px;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:7px;color:var(--navy)}
+  .alert-box{background:var(--amber-bg);border:1.5px solid #f4c997;border-radius:14px;padding:14px 15px;margin-bottom:12px}
+  .alert-box .t{font-size:15px;font-weight:800;color:#8c460c;margin-bottom:6px}
+  .alert-box p{margin:3px 0;font-size:14.5px;color:#4a2b0f}
+  .tel-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .tel-btn{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #e2b483;color:#8c460c;text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 11px;border-radius:10px}
+
+  .flight-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.flight-grid{grid-template-columns:1fr}}
+  .flight-item{background:var(--surface-soft);border-radius:12px;padding:12px}
+  .flight-item .dir{font-size:12px;font-weight:800;color:var(--teal);margin-bottom:4px}
+  .flight-item .time{font-size:16px;font-weight:800;color:var(--ink)}
+  .flight-item .route{font-size:13.5px;color:var(--muted);margin-top:2px}
+
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:520px){.check-grid{grid-template-columns:1fr}}
+  .inc-item{background:var(--ok-bg);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;color:#14532d}
+
+  /* Photo Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .photo-box{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#dbe3ee}
+  .photo-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-cap{position:absolute;left:0;right:0;bottom:0;padding:6px 9px;background:linear-gradient(transparent,rgba(10,18,32,.78));color:#fff;font-size:12px;font-weight:700}
+
+  /* Day Tabs inside Schedule */
+  .day-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+  .day-pill{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer}
+  .day-pill.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+  .day-card{display:none}
+  .day-card.active{display:block}
+  .day-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .day-head h3{margin:0;font-size:17px;font-weight:800;color:var(--navy)}
+  .day-route{font-size:13px;font-weight:700;color:var(--teal);background:var(--teal-bg);padding:4px 9px;border-radius:8px}
+
+  .step{position:relative;padding-left:18px;margin-bottom:14px;border-left:2.5px solid #cbd5e1}
+  .step::before{content:"";position:absolute;left:-7px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--navy);border:2px solid #fff}
+  .step .place{font-size:15.5px;font-weight:800;color:var(--ink)}
+  .step .move{display:inline-block;font-size:12px;font-weight:700;color:var(--amber);background:var(--amber-bg);padding:2px 7px;border-radius:6px;margin:3px 0}
+  .step .desc{font-size:14px;color:var(--muted);margin-top:3px}
+
+  .meal-box{background:var(--surface-soft);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+  .meal-row{display:flex;gap:8px;margin:4px 0}
+  .meal-row strong{min-width:36px;color:var(--navy)}
+  .hotel-bar{margin-top:10px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700;color:#1e3a8a}
+
+  /* Hotels & Food */
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--teal-bg);color:var(--teal);margin-bottom:6px}
+  .tag.amber{background:var(--amber-bg);color:var(--amber)}
+  .bullet{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink)}
+  .bullet li{margin-bottom:5px}
+
+  /* Checklist */
+  .pack-item{display:flex;align-items:flex-start;gap:11px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+  .pack-item:last-child{border-bottom:none}
+  .pack-item input{width:21px;height:21px;margin-top:2px;accent-color:var(--navy);flex:0 0 auto}
+  .pack-item.done span{text-decoration:line-through;color:var(--muted)}
+  .pack-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;text-decoration:none !important}
+  .progress-bar{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+  .progress-fill{height:100%;background:var(--ok);width:0%;transition:.2s}
+  .pack-add{display:flex;gap:8px;margin-top:12px}
+  .pack-add input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:14.5px;font-family:inherit;outline:none}
+  .pack-add input:focus{border-color:var(--navy)}
+  .pack-add button{flex:0 0 auto;background:var(--navy);color:#fff;border:none;border-radius:11px;padding:0 16px;font-size:14px;font-weight:800;cursor:pointer}
+  .pack-del{margin-left:auto;border:none;background:#fee2e2;color:#b91c1c;font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;cursor:pointer;flex:0 0 auto}
+
+  /* Phrase table */
+  .phrase{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .phrase:last-child{border-bottom:none}
+  .phrase .ko{font-size:14.5px;font-weight:700}
+  .phrase .jp{font-size:15px;font-weight:800;color:var(--navy);text-align:right}
+  .phrase .pr{font-size:12.5px;color:var(--muted);text-align:right}
+
+  .footer-note{text-align:center;font-size:12.5px;color:var(--muted);margin:14px 0 6px}
+  .src-link{display:inline-block;margin-top:6px;color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px solid var(--navy)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="badge confirm">❄️ 2026 겨울 가족 여행</span>
+      <span class="badge">🇯🇵 일본 북해도 · 3박 4일</span>
+    </div>
+    <h1>북해도 가족 여행 안내서</h1>
+    <p class="hero-sub">2026년 12월 17일(목) ~ 12월 20일(일) · 삿포로 · 비에이 · 오타루 · 도카치가와</p>
+    <div class="hero-pills">
+      <div class="pill">✈️ 이스타항공 (인천 ↔ 삿포로)</div>
+      <div class="pill">♨️ 온천 2박 + 시내스파 1박</div>
+      <div class="pill">🦀 게 뷔페 · 일루미네이션</div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="wrap">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">📋 한눈에</button>
+      <button class="tab-btn" data-tab="schedule">🗓️ 일정표</button>
+      <button class="tab-btn" data-tab="map">🗺️ 동선지도</button>
+      <button class="tab-btn" data-tab="stay">♨️ 숙소·식사</button>
+      <button class="tab-btn" data-tab="prep">🧳 준비물</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="panel active">
+    <div class="alert-box">
+      <div class="t">⏰ 첫날 공항 집결 안내</div>
+      <p><strong>일시:</strong> 2026.12.17(목) <strong>오전 6:30</strong></p>
+      <p><strong>장소:</strong> 인천국제공항 제1터미널(T1) 3층 <strong>A카운터 앞</strong></p>
+      <p><strong>인솔자 연락처:</strong> 김태훈</p>
+      <div class="tel-row">
+        <a class="tel-btn" href="tel:01075811246">📞 한국 010-7581-1246</a>
+        <a class="tel-btn" href="tel:+818068189004">📞 일본 080-6818-9004</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">✈️ 항공 일정 (시차 없음 · 한국과 동일)</h2>
+      <div class="flight-grid">
+        <div class="flight-item">
+          <div class="dir">가는 편 · 12/17(목) ZE625</div>
+          <div class="time">09:10 인천 → 11:40 삿포로</div>
+          <div class="route">인천 T1 출발 · 신치토세 도착 (2시간 30분)</div>
+        </div>
+        <div class="flight-item">
+          <div class="dir">오는 편 · 12/20(일) ZE626</div>
+          <div class="time">13:00 삿포로 → 16:00 인천</div>
+          <div class="route">신치토세 출발 · 인천 T1 도착 (3시간)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📸 이번 여행 주요 풍경</h2>
+      <div class="gallery">
+        <div class="photo-box"><img src="assets/otaru.jpg" alt="오타루 운하"><div class="photo-cap">오타루 운하</div></div>
+        <div class="photo-box"><img src="assets/waterfall.jpg" alt="흰수염 폭포"><div class="photo-cap">비에이 흰수염폭포</div></div>
+        <div class="photo-box"><img src="assets/biei.jpg" alt="비에이 설경"><div class="photo-cap">비에이 겨울 풍경</div></div>
+        <div class="photo-box"><img src="assets/shikotsu.jpg" alt="시코츠 호수"><div class="photo-cap">시코츠 호수 설경</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ROUTE MAP -->
+  <section id="tab-map" class="panel">
+    <div class="day-pills" id="map-day-pills">
+      <button class="day-pill active" data-mday="1">1일차 (12/17)</button>
+      <button class="day-pill" data-mday="2">2일차 (12/18)</button>
+      <button class="day-pill" data-mday="3">3일차 (12/19)</button>
+      <button class="day-pill" data-mday="4">4일차 (12/20)</button>
+      <button class="day-pill" data-mday="all">전체 4일</button>
+    </div>
+
+    <div class="map-card">
+      <h2 class="card-title" id="map-card-title" style="margin-bottom:4px">🗺️ 1일차 동선 & 식사 위치</h2>
+      <div class="map-legend" id="map-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#2563eb"></span>1일차 루트</span>
+        <span class="leg-item">🍴 식사 장소</span>
+      </div>
+      <div class="svg-wrap">
+        <div class="map-ctrl">
+          <button class="map-cbtn" id="map-zoom-in" title="확대">＋</button>
+          <button class="map-cbtn" id="map-zoom-out" title="축소">－</button>
+          <button class="map-cbtn" id="map-reset-btn" style="display:none">🔍 전체 보기</button>
+        </div>
+        <svg id="hk-map" viewBox="55 85 430 290" xmlns="http://www.w3.org/2000/svg" aria-label="북해도 여행 동선 지도">
+          <defs>
+            <marker id="arr-1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+            <marker id="arr-2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+            <marker id="arr-3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+            <marker id="arr-4" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+          </defs>
+          <!-- Sea & region labels -->
+          <text x="48" y="82" font-size="11" fill="#64748b" font-weight="700">동해 (일본해)</text>
+          <text x="454" y="398" font-size="11" fill="#64748b" font-weight="700">태평양</text>
+          <!-- Stylized Hokkaido landmass matching real geo coordinates -->
+          <path d="M 285 28 L 325 46 L 352 92 L 420 130 L 495 162 L 548 168 L 566 196 L 520 232 L 502 252 L 442 292 L 385 370 L 348 345 L 288 320 L 210 315 L 152 342 L 108 388 L 78 398 L 68 358 L 92 315 L 116 286 L 96 250 L 122 222 L 152 212 L 182 192 L 215 152 L 246 95 L 266 48 Z"
+                fill="#f8fafc" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Subtle terrain & lake cues for map readability -->
+          <ellipse cx="332" cy="195" rx="44" ry="30" fill="#ecfdf5" opacity="0.75"/>
+          <ellipse cx="412" cy="264" rx="42" ry="26" fill="#fefce8" opacity="0.8"/>
+          <circle cx="176" cy="298" r="7" fill="#bae6fd" stroke="#38bdf8" stroke-width="1"/>
+          <text x="332" y="198" text-anchor="middle" font-size="8.5" fill="#15803d" font-weight="700" opacity="0.65">다이세츠 산맥</text>
+          <text x="418" y="266" text-anchor="middle" font-size="8.5" fill="#a16207" font-weight="700" opacity="0.65">도카치 평야</text>
+          <g id="map-routes"></g>
+          <g id="map-pins"></g>
+        </svg>
+      </div>
+      <div class="map-tip">지도 위 번호 핀이나 아래 목록을 누르면 이동·식사 위치를 자세히 볼 수 있어요</div>
+    </div>
+
+    <div class="stop-list" id="map-stop-list"></div>
+  </section>
+
+  <!-- TAB 3: SCHEDULE -->
+  <section id="tab-schedule" class="panel">
+    <div class="day-pills">
+      <button class="day-pill active" data-day="1">1일차 (12/17 목)</button>
+      <button class="day-pill" data-day="2">2일차 (12/18 금)</button>
+      <button class="day-pill" data-day="3">3일차 (12/19 토)</button>
+      <button class="day-pill" data-day="4">4일차 (12/20 일)</button>
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="card day-card active" data-day-card="1">
+      <div class="day-head">
+        <h3>1일차 · 12월 17일(목)</h3>
+        <span class="day-route">인천 → 치토세 → 시코츠 → 도카치</span>
+      </div>
+      <div class="step">
+        <div class="place">🛫 인천공항 출발 & 삿포로 도착</div>
+        <div class="desc">06:30 인천 T1 3층 A카운터 미팅 → 09:10 ZE625 출발 → 11:40 치토세 공항 도착</div>
+      </div>
+      <div class="step">
+        <div class="place">💧 시코츠 호수</div>
+        <div class="move">이동 약 45분</div>
+        <div class="desc">일본 청정수질 1위로 꼽히는 맑고 투명한 대형 칼데라 호수 산책</div>
+      </div>
+      <div class="step">
+        <div class="place">♨️ 도카치가와 온천 체크인 & 모르온천</div>
+        <div class="move">이동 약 3시간</div>
+        <div class="desc">전 세계 단 두 곳뿐인 식물성 '모르온천'(미인온천)에서 저녁 온천욕 & 휴식</div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-row"><strong>조식</strong> <span>불포함</span></div>
+        <div class="meal-row"><strong>중식</strong> <span>삿포로 명물 스프카레 정식</span></div>
+        <div class="meal-row"><strong>석식</strong> <span>호텔 뷔페식</span></div>
+      </div>
+      <div class="hotel-bar">🏨 숙소: 호텔 다이헤이겐 (☎ 015-546-2121)</div>
+      <button class="jump-map-btn" data-jump-day="1">🗺️ 1일차 동선 지도에서 보기</button>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="card day-card" data-day-card="2">
+      <div class="day-head">
+        <h3>2일차 · 12월 18일(금)</h3>
+        <span class="day-route">도카치 → 오비히로 → 후라노 → 비에이 → 아사히카와</span>
+      </div>
+      <div class="step">
+        <div class="place">🍰 오비히로 (류게츠 스위트피아 & 자작나무 숲길)</div>
+        <div class="move">이동 약 20분</div>
+        <div class="desc">1947년 창업 오비히로 2대 과자점 & 겨울 설경 자작나무 가로수길</div>
+      </div>
+      <div class="step">
+        <div class="place">🚂 후라노 (이쿠토라 역 & 캄파나 롯카테이)</div>
+        <div class="move">이동 약 1시간</div>
+        <div class="desc">영화 '철도원' 촬영지 간이역과 다이세츠 산맥이 보이는 통창 뷰 카페</div>
+      </div>
+      <div class="step">
+        <div class="place">💙 비에이 (청의 호수 · 흰수염폭포 · 패치워크의 길)</div>
+        <div class="move">이동 약 40분</div>
+        <div class="desc">코발트빛 '아오이이케', 겨울에도 얼지 않는 에메랄드빛 폭포, 설원 언덕 감상</div>
+      </div>
+      <div class="step">
+        <div class="place">🛍️ 아사히카와 이온몰 자유식 & 스파 휴식</div>
+        <div class="move">이동 약 30분</div>
+        <div class="desc">JR 아사히카와역 직결 쇼핑몰에서 자유 저녁 식사 후 호텔 스파 휴식</div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-row"><strong>조식</strong> <span>호텔식</span></div>
+        <div class="meal-row"><strong>중식</strong> <span>함바그 정식</span></div>
+        <div class="meal-row"><strong>석식</strong> <span>이온몰 자유식</span></div>
+      </div>
+      <div class="hotel-bar">🏨 숙소: 아트 호텔 아사히카와 (☎ 016-625-8811)</div>
+      <button class="jump-map-btn" data-jump-day="2">🗺️ 2일차 동선 지도에서 보기</button>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="card day-card" data-day-card="3">
+      <div class="day-head">
+        <h3>3일차 · 12월 19일(토)</h3>
+        <span class="day-route">아사히카와 → 오타루 → 삿포로 → 치토세</span>
+      </div>
+      <div class="step">
+        <div class="place">🎵 오타루 (운하 · 오르골당 · 유리공예 · 디저트 거리)</div>
+        <div class="move">이동 약 2시간 15분</div>
+        <div class="desc">오타루 운하 산책, 세계 각국 오르골당, 기타이치가라스, 르타오·롯카테이 디저트 시식</div>
+      </div>
+      <div class="step">
+        <div class="place">✨ 삿포로 (시계탑 차창 · 오도리 공원 일루미네이션)</div>
+        <div class="move">이동 약 50분</div>
+        <div class="desc">화이트 일루미네이션 & 뮌헨 크리스마스 마켓(11/20~12/25) 시즌 분위기 만끽!</div>
+      </div>
+      <div class="step">
+        <div class="place">🦀 특식: 게 뷔페 + 샤브샤브 + 주류 무제한 (60분)</div>
+        <div class="desc">즈와이가니(대게 다리), 샤브샤브, 삿포로 맥주·하이볼·와인·음료 무제한!</div>
+      </div>
+      <div class="step">
+        <div class="place">🍜 도미인 치토세 체크인 & 무료 야식/온천</div>
+        <div class="move">이동 약 1시간</div>
+        <div class="desc">2026년 6월 오픈 신상 호텔! 천연온천 후 무료 소유라멘(21:30~23:00) 꼭 챙기기</div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-row"><strong>조식</strong> <span>호텔식</span></div>
+        <div class="meal-row"><strong>중식</strong> <span>카이센동 + 우동 정식</span></div>
+        <div class="meal-row"><strong>석식</strong> <span>게 뷔페 + 샤브샤브 + 주류 무제한</span></div>
+      </div>
+      <div class="hotel-bar">🏨 숙소: 도미인 치토세 (☎ 012-329-6050)</div>
+      <button class="jump-map-btn" data-jump-day="3">🗺️ 3일차 동선 지도에서 보기</button>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="card day-card" data-day-card="4">
+      <div class="day-head">
+        <h3>4일차 · 12월 20일(일)</h3>
+        <span class="day-route">치토세 → 인천</span>
+      </div>
+      <div class="step">
+        <div class="place">🥐 여유로운 호텔 조식 & 공항 이동</div>
+        <div class="move">이동 약 10분</div>
+        <div class="desc">아침 유산균 음료(05:00~10:00) & 조식 후 신치토세 공항으로 편하게 이동</div>
+      </div>
+      <div class="step">
+        <div class="place">🛬 귀국</div>
+        <div class="desc">13:00 ZE626 치토세 출발 → 16:00 인천국제공항 제1터미널 도착</div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-row"><strong>조식</strong> <span>호텔식</span></div>
+        <div class="meal-row"><strong>중·석식</strong> <span>불포함 (기내·공항 자유 이용)</span></div>
+      </div>
+      <button class="jump-map-btn" data-jump-day="4">🗺️ 4일차 동선 지도에서 보기</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: HOTELS & FOOD -->
+  <section id="tab-stay" class="panel">
+    <div class="card">
+      <span class="tag amber">1박 · 도카치가와</span>
+      <h2 class="card-title">♨️ 호텔 다이헤이겐 (모르온천)</h2>
+      <ul class="bullet">
+        <li>전 세계 단 두 곳뿐인 <strong>'모르온천'</strong> (식물성 유기물 함유, 피부 미용·수족냉증에 좋음)</li>
+        <li>아침·저녁 자유롭게 노천탕·대욕장 온천욕 가능</li>
+        <li>전화: 015-546-2121</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">2박 · 아사히카와 시내</span>
+      <h2 class="card-title">🏨 아트 호텔 아사히카와</h2>
+      <ul class="bullet">
+        <li>스파 보유 시내 호텔 (트윈룸), 바로 맞은편 편의점 위치</li>
+        <li>JR 아사히카와역 직결 <strong>이온몰</strong>과 가까워 저녁 쇼핑·간식 구매에 최적</li>
+        <li>전화: 016-625-8811</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag amber">3박 · 2026년 6월 신상</span>
+      <h2 class="card-title">🍜 도미인 치토세 (무료 서비스 3종!)</h2>
+      <ul class="bullet">
+        <li><strong>천연온천 대욕장</strong> 완비 + 신치토세 공항 10분 거리</li>
+        <li><strong>무료 소유라멘 (하프):</strong> 밤 21:30 ~ 23:00</li>
+        <li><strong>무료 아이스크림:</strong> 15:00 ~ 새벽 01:00 (25:00)</li>
+        <li><strong>무료 유산균 음료:</strong> 아침 05:00 ~ 10:00</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🍽️ 일정 중 대표 먹거리</h2>
+      <ul class="bullet">
+        <li><strong>게 뷔페 + 샤브샤브 + 주류 무제한 (3일차 석식):</strong> 대게 다리, 소·돼지 샤브샤브, 맥주·하이볼·와인·음료 60분 무제한</li>
+        <li><strong>삿포로 스프카레 정식 (1일차 중식):</strong> 큼직한 구운 채소가 들어간 삿포로 명물</li>
+        <li><strong>함바그 정식 (2일차 중식)</strong> & <strong>카이센동+우동 정식 (3일차 중식)</strong></li>
+        <li><strong>오타루 디저트 거리:</strong> 르타오 치즈케이크, 롯카테이 버터샌드, 기타카로 슈크림</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 4: PREP -->
+  <section id="tab-prep" class="panel">
+    <div class="card">
+      <h2 class="card-title">🌨️ 12월 중순 삿포로 날씨 & 복장 팁</h2>
+      <p style="margin:0;font-size:14.5px;color:var(--ink)">
+        평균 <strong>-4℃ ~ 0℃ (눈 자주 옴)</strong> 수준이에요. 야외는 춥고 버스·실내는 따뜻해서 <strong>두꺼운 외투 + 벗기 편한 겹쳐 입기</strong>가 가장 편합니다!
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🧳 가족 짐 싸기 체크리스트</h2>
+      <div style="font-size:13.5px;font-weight:700;color:var(--ok)" id="pack-stat">0 / 9 준비 완료</div>
+      <div class="progress-bar"><div class="progress-fill" id="pack-fill"></div></div>
+      <div id="pack-list"></div>
+      <form class="pack-add" id="pack-add-form">
+        <input type="text" id="pack-add-input" placeholder="직접 챙길 준비물 입력 (예: 세면도구, 상비약)">
+        <button type="submit">추가</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">♨️ 일본 온천 & 여행 꿀팁</h2>
+      <ul class="bullet">
+        <li><strong>수영복 불필요:</strong> 일본 대욕장은 남녀 구분 탈의 후 알몸으로 입욕합니다.</li>
+        <li><strong>큰 수건·작은 수건:</strong> 방에 있는 수건을 들고 가고, 탕 안에 수건을 담그지 않아요.</li>
+        <li><strong>110V 어댑터:</strong> 일본은 110V(11자 콘센트)를 쓰니 돼지코 어댑터와 멀티탭을 챙겨 주세요!</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🇯🇵 편의점·식당·여행 간단 일본어</h2>
+      <div class="phrase"><div><div class="ko">저기요 / 죄송합니다</div></div><div><div class="jp">すみません</div><div class="pr">스미마센</div></div></div>
+      <div class="phrase"><div><div class="ko">감사합니다</div></div><div><div class="jp">ありがとうございます</div><div class="pr">아리가토 고자이마스</div></div></div>
+      <div class="phrase"><div><div class="ko">잘 먹겠습니다</div></div><div><div class="jp">いただきます</div><div class="pr">이타다키마스</div></div></div>
+      <div class="phrase"><div><div class="ko">잘 먹었습니다</div></div><div><div class="jp">ごちそうさまでした</div><div class="pr">고치소사마데시타</div></div></div>
+      <div class="phrase"><div><div class="ko">맛있어요!</div></div><div><div class="jp">おいしいです</div><div class="pr">오이시이데스</div></div></div>
+      <div class="phrase"><div><div class="ko">이거 주세요</div></div><div><div class="jp">これください</div><div class="pr">코레 쿠다사이</div></div></div>
+      <div class="phrase"><div><div class="ko">물 좀 주세요</div></div><div><div class="jp">お水ください</div><div class="pr">오미즈 쿠다사이</div></div></div>
+      <div class="phrase"><div><div class="ko">얼마예요?</div></div><div><div class="jp">いくらですか</div><div class="pr">이쿠라 데스카</div></div></div>
+      <div class="phrase"><div><div class="ko">계산해 주세요</div></div><div><div class="jp">お会計お願いします</div><div class="pr">오카이케이 오네가이시마스</div></div></div>
+      <div class="phrase"><div><div class="ko">봉투 주세요 (유료)</div></div><div><div class="jp">ふくろください</div><div class="pr">후쿠로 쿠다사이</div></div></div>
+      <div class="phrase"><div><div class="ko">화장실 어디예요?</div></div><div><div class="jp">トイレはどこですか</div><div class="pr">토이레와 도코 데스카</div></div></div>
+      <div class="phrase"><div><div class="ko">사진 좀 찍어 주실 수 있나요?</div></div><div><div class="jp">写真撮ってもらえますか</div><div class="pr">샤신 톳테 모라에마스카</div></div></div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    ❄️ 2026.12.17 ~ 12.20 · 우리 가족 북해도 여행 가이드
+  </div>
+</main>
+
+<script>
+// Tab switching helper
+function openTab(tabName){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+}
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => openTab(btn.dataset.tab));
+});
+
+// Interactive Route Map Data (projected from real Hokkaido lat/lon)
+const DAY_COLORS = { 1:'#2563eb', 2:'#059669', 3:'#d97706', 4:'#7c3aed' };
+const STOPS = [
+  { id:'d1-1', day:1, n:1, x:225, y:295, lx:22, ly:18, name:'신치토세 공항 도착', move:'11:40 도착', desc:'이스타항공 ZE625 도착 후 이동', meal:null },
+  { id:'d1-2', day:1, n:2, x:172, y:297, lx:-18, ly:22, mx:-10, my:-22, name:'시코츠 호수', move:'약 45분', desc:'투명한 칼데라 호수 산책 + 삿포로 명물 점심', meal:'🍴 중식 · 스프카레 정식' },
+  { id:'d1-3', day:1, n:3, x:404, y:276, lx:0, ly:22, mx:0, my:-22, name:'도카치가와 · 호텔 다이헤이겐', move:'약 3시간', desc:'모르온천 체크인, 저녁 식사 및 온천욕', meal:'🍴 석식 · 호텔 뷔페식' },
+
+  { id:'d2-1', day:2, n:1, x:404, y:276, lx:12, ly:22, mx:12, my:-20, name:'도카치가와 출발 (호텔 조식)', move:'아침 출발', desc:'호텔 조식 후 오비히로로 이동', meal:'🍴 조식 · 호텔식' },
+  { id:'d2-2', day:2, n:2, x:382, y:260, lx:-24, ly:-18, name:'오비히로 (류게츠·자작나무 숲길)', move:'약 20분', desc:'오비히로 과자점 & 설경 자작나무 가로수길', meal:null },
+  { id:'d2-3', day:2, n:3, x:304, y:228, lx:-24, ly:22, mx:-26, my:-20, name:'후라노 (이쿠토라역·캄파나 롯카테이)', move:'약 1시간', desc:'철도원 촬영지 & 통창 뷰 카페 + 점심', meal:'🍴 중식 · 함바그 정식' },
+  { id:'d2-4', day:2, n:4, x:326, y:200, lx:28, ly:6, name:'비에이 (청의 호수·흰수염폭포)', move:'약 40분', desc:'아오이이케, 흰수염폭포, 패치워크의 길', meal:null },
+  { id:'d2-5', day:2, n:5, x:292, y:168, lx:-10, ly:-20, mx:40, my:-20, name:'아사히카와 · 이온몰 & 아트 호텔', move:'약 30분', desc:'이온몰 자유 쇼핑·저녁 식사 후 스파 휴식', meal:'🍴 석식 · 이온몰 자유식', free:true },
+
+  { id:'d3-1', day:3, n:1, x:292, y:168, lx:0, ly:22, mx:0, my:-20, name:'아사히카와 출발 (호텔 조식)', move:'아침 출발', desc:'아트 호텔 조식 후 오타루로 이동', meal:'🍴 조식 · 호텔식' },
+  { id:'d3-2', day:3, n:2, x:134, y:240, lx:-6, ly:22, mx:-6, my:-22, name:'오타루 (운하·오르골당·디저트)', move:'약 2시간 15분', desc:'오타루 운하·오르골당·디저트 거리 + 해산물 점심', meal:'🍴 중식 · 카이센동 + 우동 정식' },
+  { id:'d3-3', day:3, n:3, x:180, y:258, lx:14, ly:-18, mx:22, my:-38, name:'삿포로 (오도리 일루미네이션)', move:'약 50분', desc:'시계탑 차창·일루미네이션 & 북해도 대표 게 뷔페!', meal:'🦀 석식 · 게 뷔페+샤브샤브+주류 무제한' },
+  { id:'d3-4', day:3, n:4, x:216, y:292, lx:14, ly:22, mx:18, my:40, name:'도미인 치토세 (무료 야식·온천)', move:'약 1시간', desc:'26년 6월 신상 호텔 체크인 + 무료 소유라멘(21:30~)', meal:'🍜 야식 · 무료 소유라멘 (21:30~23:00)', free:true },
+
+  { id:'d4-1', day:4, n:1, x:208, y:286, lx:-22, ly:-18, mx:-22, my:-36, name:'도미인 치토세 (조식 & 유산균)', move:'아침', desc:'호텔 조식 + 무료 유산균 음료(05:00~10:00)', meal:'🍴 조식 · 호텔식' },
+  { id:'d4-2', day:4, n:2, x:224, y:298, lx:22, ly:20, name:'신치토세 공항 → 인천 귀국', move:'약 10분', desc:'13:00 ZE626 출발 → 16:00 인천공항 도착', meal:null }
+];
+
+let currentMapDay = '1';
+let lastSingleDay = '1';
+let selectedStopId = 'd1-2';
+let currentViewBox = [125, 180, 330, 225];
+let vbAnimFrame = null;
+
+const DAY_VIEWBOX = {
+  all: [55, 85, 430, 290],
+  1: [95, 145, 360, 235],
+  2: [120, 125, 340, 225],
+  3: [85, 130, 340, 225],
+  4: [105, 145, 320, 215]
+};
+
+function drawPill(parent, x, y, text, bg, fg, border, sc, fontSize){
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.style.pointerEvents = 'none';
+  const w = (text.length * fontSize * 0.78 + 12) * sc;
+  const h = (fontSize + 7) * sc;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+  rect.setAttribute('x', x - w/2); rect.setAttribute('y', y - h/2);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', 5 * sc);
+  rect.setAttribute('fill', bg);
+  rect.setAttribute('stroke', border);
+  rect.setAttribute('stroke-width', 1.1 * sc);
+  g.appendChild(rect);
+
+  const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+  txt.setAttribute('x', x); txt.setAttribute('y', y + fontSize * 0.35 * sc);
+  txt.setAttribute('text-anchor', 'middle');
+  txt.setAttribute('font-size', fontSize * sc);
+  txt.setAttribute('font-weight', '800');
+  txt.setAttribute('fill', fg);
+  txt.textContent = text;
+  g.appendChild(txt);
+  parent.appendChild(g);
+}
+
+function animateViewBox(targetVb){
+  if(vbAnimFrame) cancelAnimationFrame(vbAnimFrame);
+  const svg = document.getElementById('hk-map');
+  const start = currentViewBox.slice();
+  const t0 = performance.now();
+  const dur = 380;
+  function step(now){
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    currentViewBox = start.map((s, i) => s + (targetVb[i] - s) * e);
+    svg.setAttribute('viewBox', currentViewBox.map(v => v.toFixed(1)).join(' '));
+    if(p < 1) vbAnimFrame = requestAnimationFrame(step);
+  }
+  vbAnimFrame = requestAnimationFrame(step);
+}
+
+function selectMapDay(d){
+  if(d !== 'all') lastSingleDay = String(d);
+  currentMapDay = d;
+  document.querySelectorAll('#map-day-pills .day-pill').forEach(x => x.classList.toggle('active', x.dataset.mday === String(d)));
+  const resetBtn = document.getElementById('map-reset-btn');
+  resetBtn.style.display = 'inline-block';
+  resetBtn.textContent = (d === 'all') ? ('↩️ ' + lastSingleDay + '일차로') : '🔍 전체 보기';
+  const titleEl = document.getElementById('map-card-title');
+  const legEl = document.getElementById('map-legend');
+  if(d === 'all'){
+    titleEl.textContent = '🗺️ 북해도 전체 4일 동선 & 식사 위치';
+    legEl.innerHTML = '<span class="leg-item"><span class="leg-dot" style="background:#2563eb"></span>1일차</span><span class="leg-item"><span class="leg-dot" style="background:#059669"></span>2일차</span><span class="leg-item"><span class="leg-dot" style="background:#d97706"></span>3일차</span><span class="leg-item"><span class="leg-dot" style="background:#7c3aed"></span>4일차</span><span class="leg-item">🍴 식사 장소</span>';
+  } else {
+    titleEl.textContent = '🗺️ ' + d + '일차 동선 & 식사 위치';
+    legEl.innerHTML = '<span class="leg-item"><span class="leg-dot" style="background:' + DAY_COLORS[d] + '"></span>' + d + '일차 (강조)</span><span class="leg-item"><span class="leg-dot" style="background:#94a3b8"></span>전체 루트</span><span class="leg-item">🍴 식사 장소</span>';
+  }
+  animateViewBox(DAY_VIEWBOX[d] || DAY_VIEWBOX.all);
+  renderMap();
+}
+
+function renderMap(){
+  const routesEl = document.getElementById('map-routes');
+  const pinsEl = document.getElementById('map-pins');
+  const listEl = document.getElementById('map-stop-list');
+  routesEl.innerHTML = '';
+  pinsEl.innerHTML = '';
+  listEl.innerHTML = '';
+
+  const isZoomed = currentMapDay !== 'all';
+  const days = isZoomed ? [Number(currentMapDay)] : [1,2,3,4];
+
+  // Scale factor so text/pins stay crisp & proportional when zoomed in!
+  const vb = DAY_VIEWBOX[currentMapDay] || DAY_VIEWBOX.all;
+  const sc = vb[2] / 600;
+
+  // When a single day is selected, draw the rest of the 4-day loop as clearly visible slate-gray background lines
+  if(isZoomed){
+    [1,2,3,4].forEach(d => {
+      if(d === Number(currentMapDay)) return;
+      const pts = STOPS.filter(s => s.day === d);
+      for(let i = 0; i < pts.length - 1; i++){
+        const a = pts[i], b = pts[i+1];
+        const gl = document.createElementNS('http://www.w3.org/2000/svg','line');
+        gl.setAttribute('x1', a.x); gl.setAttribute('y1', a.y);
+        gl.setAttribute('x2', b.x); gl.setAttribute('y2', b.y);
+        gl.setAttribute('stroke', '#94a3b8');
+        gl.setAttribute('stroke-width', String(3.0 * sc));
+        gl.setAttribute('stroke-dasharray', (5*sc)+' '+(4*sc));
+        gl.setAttribute('opacity', '0.9');
+        gl.style.pointerEvents = 'none';
+        routesEl.appendChild(gl);
+      }
+    });
+  }
+
+  // Draw paths per day (clickable in 'all' mode to zoom into that day!)
+  days.forEach(d => {
+    const pts = STOPS.filter(s => s.day === d);
+    for(let i = 0; i < pts.length - 1; i++){
+      const a = pts[i], b = pts[i+1];
+      const hitLine = document.createElementNS('http://www.w3.org/2000/svg','line');
+      hitLine.setAttribute('x1', a.x); hitLine.setAttribute('y1', a.y);
+      hitLine.setAttribute('x2', b.x); hitLine.setAttribute('y2', b.y);
+      hitLine.setAttribute('stroke', 'transparent');
+      hitLine.setAttribute('stroke-width', String(18 * sc));
+      hitLine.style.cursor = 'pointer';
+      hitLine.addEventListener('click', () => { if(!isZoomed) selectMapDay(String(d)); });
+
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+      line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+      line.setAttribute('stroke', DAY_COLORS[d]);
+      line.setAttribute('stroke-width', String((isZoomed ? 4.2 : 3.0) * sc));
+      line.setAttribute('stroke-dasharray', d === 4 ? (5*sc)+' '+(4*sc) : 'none');
+      line.setAttribute('marker-end', 'url(#arr-' + d + ')');
+      line.setAttribute('opacity', '0.9');
+      line.style.pointerEvents = 'none';
+      routesEl.appendChild(line);
+      routesEl.appendChild(hitLine);
+
+      // When zoomed in, show travel time pill midway on the road
+      if(isZoomed && b.move){
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        drawPill(routesEl, mx, my, b.move, '#ffffff', DAY_COLORS[d], DAY_COLORS[d], sc, 8);
+      }
+    }
+  });
+
+  // Visible stops
+  const vis = STOPS.filter(s => days.includes(s.day));
+  if(!vis.some(s => s.id === selectedStopId) && vis.length) selectedStopId = vis[0].id;
+
+  const seenCoord = {};
+  vis.forEach(s => {
+    const key = s.x + ',' + s.y;
+    const count = seenCoord[key] || 0;
+    seenCoord[key] = count + 1;
+    const px = s.x + (count % 2 === 1 ? 10 * sc : 0);
+    const py = s.y + (count >= 2 ? 10 * sc : 0);
+    const isSel = s.id === selectedStopId;
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.style.cursor = 'pointer';
+    g.addEventListener('click', () => {
+      if(!isZoomed){
+        selectedStopId = s.id;
+        selectMapDay(String(s.day));
+        return;
+      }
+      selectedStopId = s.id;
+      renderMap();
+      const targetRow = document.getElementById('row-' + s.id);
+      if(targetRow) targetRow.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    });
+
+    if(isSel){
+      const halo = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      halo.setAttribute('cx', px); halo.setAttribute('cy', py); halo.setAttribute('r', String(16 * sc));
+      halo.setAttribute('fill', DAY_COLORS[s.day]); halo.setAttribute('opacity', '0.24');
+      g.appendChild(halo);
+    }
+
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', px); c.setAttribute('cy', py); c.setAttribute('r', String((isSel ? 11.5 : 9.5) * sc));
+    c.setAttribute('fill', DAY_COLORS[s.day]);
+    c.setAttribute('stroke', '#ffffff'); c.setAttribute('stroke-width', String(2 * sc));
+    g.appendChild(c);
+
+    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x', px); t.setAttribute('y', py + 3.4 * sc);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('font-size', String(9.5 * sc)); t.setAttribute('font-weight', '800');
+    t.setAttribute('fill', '#ffffff');
+    t.textContent = isZoomed ? String(s.n) : (s.day + '-' + s.n);
+    g.appendChild(t);
+
+    // Show crisp non-overlapping pill labels when zoomed in!
+    if(isZoomed){
+      const shortName = s.name.split(' (')[0].split(' ·')[0];
+      drawPill(pinsEl, px + (s.lx || 0)*sc, py + (s.ly || 20)*sc, shortName, '#ffffff', '#0f172a', '#cbd5e1', sc, 9.5);
+
+      if(s.meal){
+        const mealShort = s.meal.replace(' (현지식)','').replace(' (1,000엔 지급)',' (자유식)').replace(' (21:30~23:00)','');
+        drawPill(pinsEl, px + (s.mx || 0)*sc, py + (s.my || -20)*sc, mealShort, '#fff7ed', '#9a3412', '#fdba74', sc, 8.5);
+      }
+    } else if(s.meal){
+      const badge = document.createElementNS('http://www.w3.org/2000/svg','text');
+      badge.setAttribute('x', px + 9); badge.setAttribute('y', py - 7);
+      badge.setAttribute('font-size', '11');
+      badge.textContent = s.meal.startsWith('🦀') ? '🦀' : (s.meal.startsWith('🍜') ? '🍜' : '🍴');
+      g.appendChild(badge);
+    }
+
+    if(!isZoomed && (s.n === 2 || s.id === 'd1-3' || s.id === 'd2-5' || s.id === 'd3-3')){
+      drawPill(pinsEl, px, py + 19, s.name.split(' (')[0].split(' ·')[0], 'rgba(255,255,255,0.92)', '#1e293b', '#cbd5e1', 1, 9);
+    }
+    pinsEl.appendChild(g);
+
+    // Stop list card
+    const row = document.createElement('div');
+    row.className = 'stop-row' + (isSel ? ' active' : '');
+    row.id = 'row-' + s.id;
+    row.addEventListener('click', () => { selectedStopId = s.id; renderMap(); });
+    row.innerHTML =
+      '<div class="stop-top">' +
+        '<span class="stop-num" style="background:' + DAY_COLORS[s.day] + '">' + s.day + '-' + s.n + '</span>' +
+        '<span class="stop-name">' + s.name + '</span>' +
+        '<span class="stop-time">' + s.move + '</span>' +
+      '</div>' +
+      '<div class="stop-desc">' + s.desc + '</div>' +
+      (s.meal ? '<div class="meal-chip' + (s.free ? ' free' : '') + '">' + s.meal + '</div>' : '');
+    listEl.appendChild(row);
+  });
+}
+
+document.querySelectorAll('#map-day-pills .day-pill').forEach(p => {
+  p.addEventListener('click', () => selectMapDay(p.dataset.mday));
+});
+document.getElementById('map-reset-btn').addEventListener('click', () => {
+  selectMapDay(currentMapDay === 'all' ? lastSingleDay : 'all');
+});
+document.getElementById('map-zoom-in').addEventListener('click', () => {
+  const [x,y,w,h] = currentViewBox;
+  const nw = Math.max(110, w * 0.78), nh = Math.max(85, h * 0.78);
+  animateViewBox([x + (w - nw)/2, y + (h - nh)/2, nw, nh]);
+});
+document.getElementById('map-zoom-out').addEventListener('click', () => {
+  const [x,y,w,h] = currentViewBox;
+  const nw = Math.min(540, w * 1.28), nh = Math.min(390, h * 1.28);
+  animateViewBox([Math.max(10, x - (nw - w)/2), Math.max(20, y - (nh - h)/2), nw, nh]);
+});
+
+document.querySelectorAll('.jump-map-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const d = btn.dataset.jumpDay;
+    openTab('map');
+    selectMapDay(d);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+selectMapDay('1');
+
+// Day switching
+document.querySelectorAll('.day-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const d = pill.dataset.day;
+    document.querySelectorAll('.day-pill').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.day-card').forEach(c => c.classList.remove('active'));
+    pill.classList.add('active');
+    document.querySelector('[data-day-card="' + d + '"]').classList.add('active');
+  });
+});
+
+// Packing checklist (per-item localStorage keys)
+const PACK_ITEMS = [
+  { id: 'passport', label: '여권 (유효기간 6개월 이상 확인!)', sub: '공항 미팅 06:30 전 필수 지참' },
+  { id: 'shoes', label: '미끄럼 방지 방한화 / 신발용 아이젠', sub: '오타루·비에이 눈길 미끄럼 예방 (부모님 필수)' },
+  { id: 'warm', label: '두꺼운 패딩 · 내복 · 장갑 · 모자 · 목도리', sub: '삿포로 -4℃~0℃, 바람 막는 방수 장갑 추천' },
+  { id: 'hotpack', label: '핫팩 (붙이는 것 + 손에 쥐는 것)', sub: '눈길 야외 관광 시 아주 유용해요' },
+  { id: 'yen', label: '개인 엔화 현금 (소액) & 트래블/해외카드', sub: '편의점·자판기·간식용 1인 1~2만엔 정도' },
+  { id: 'roaming', label: '로밍 또는 유심/eSIM', sub: '출발 전 한국에서 미리 신청' },
+  { id: 'power', label: '보조배터리 (기내 반입) · 110V 어댑터 · 멀티탭', sub: '추우면 휴대폰 배터리가 빨리 닳으니 필수!' },
+  { id: 'med', label: '상비약 · 보습크림 · 립밤 · 선글라스', sub: '눈 반사광 + 건조한 겨울 실내 대비' },
+  { id: 'umbrella', label: '작은 접이식 우산 또는 방수 모자', sub: '눈 내릴 때 아주 유용해요' }
+];
+
+const listEl = document.getElementById('pack-list');
+
+function getCustomItems(){
+  try{ return JSON.parse(localStorage.getItem('hk_pack_custom') || '[]'); }
+  catch(_){ return []; }
+}
+function saveCustomItems(arr){
+  localStorage.setItem('hk_pack_custom', JSON.stringify(arr));
+}
+
+function updateProgress(){
+  const custom = getCustomItems();
+  const total = PACK_ITEMS.length + custom.length;
+  let done = 0;
+  PACK_ITEMS.forEach(it => {
+    if (localStorage.getItem('hk_pack_' + it.id) === '1') done++;
+  });
+  custom.forEach(it => { if(it.done) done++; });
+  document.getElementById('pack-stat').textContent = done + ' / ' + total + ' 준비 완료';
+  document.getElementById('pack-fill').style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+}
+
+function renderPackList(){
+  listEl.innerHTML = '';
+  PACK_ITEMS.forEach(it => {
+    const checked = localStorage.getItem('hk_pack_' + it.id) === '1';
+    const row = document.createElement('label');
+    row.className = 'pack-item' + (checked ? ' done' : '');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = checked;
+    cb.addEventListener('change', () => {
+      localStorage.setItem('hk_pack_' + it.id, cb.checked ? '1' : '0');
+      row.classList.toggle('done', cb.checked);
+      updateProgress();
+    });
+    const txt = document.createElement('span');
+    txt.innerHTML = it.label + '<span class="pack-sub">' + it.sub + '</span>';
+    row.appendChild(cb);
+    row.appendChild(txt);
+    listEl.appendChild(row);
+  });
+
+  const custom = getCustomItems();
+  custom.forEach((it, idx) => {
+    const row = document.createElement('div');
+    row.className = 'pack-item' + (it.done ? ' done' : '');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!it.done;
+    cb.addEventListener('change', () => {
+      const arr = getCustomItems();
+      if(arr[idx]) arr[idx].done = cb.checked;
+      saveCustomItems(arr);
+      row.classList.toggle('done', cb.checked);
+      updateProgress();
+    });
+    const txt = document.createElement('span');
+    txt.textContent = it.label;
+    txt.style.cursor = 'pointer';
+    txt.addEventListener('click', () => cb.click());
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'pack-del';
+    del.textContent = '삭제';
+    del.addEventListener('click', () => {
+      const arr = getCustomItems();
+      arr.splice(idx, 1);
+      saveCustomItems(arr);
+      renderPackList();
+    });
+    row.appendChild(cb);
+    row.appendChild(txt);
+    row.appendChild(del);
+    listEl.appendChild(row);
+  });
+  updateProgress();
+}
+
+document.getElementById('pack-add-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = document.getElementById('pack-add-input');
+  const val = inp.value.trim();
+  if(!val) return;
+  const arr = getCustomItems();
+  arr.push({ label: val, done: false });
+  saveCustomItems(arr);
+  inp.value = '';
+  renderPackList();
+});
+
+renderPackList();
+</script>
+</body>
+</html>
