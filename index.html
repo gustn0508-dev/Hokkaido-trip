@@ -42,18 +42,40 @@
   .hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff}
   .badge.confirm{background:#22c55e;color:#052e16}
-  .font-btn{margin-left:auto;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42);color:#fff;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer}
-  .font-btn.on{background:#fff;color:var(--navy)}
-  body.big-font .card-title{font-size:19px}
-  body.big-font .alert-box p,
-  body.big-font .step .desc,
-  body.big-font .meal-box,
-  body.big-font .bullet li,
-  body.big-font .pack-item,
-  body.big-font .phrase .ko,
-  body.big-font .stop-desc{font-size:16.5px;line-height:1.65}
-  body.big-font .step .place,
-  body.big-font .stop-name{font-size:17.5px}
+  .font-seg{margin-left:auto;display:inline-flex;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px;gap:2px}
+  .font-seg button{border:none;background:transparent;color:#fff;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;cursor:pointer}
+  .font-seg button.on{background:#fff;color:var(--navy)}
+
+  /* Font size presets: sm(소), md(중), lg(대) */
+  body.fs-md .card-title{font-size:19px}
+  body.fs-md .alert-box p,
+  body.fs-md .step .desc,
+  body.fs-md .meal-box,
+  body.fs-md .bullet li,
+  body.fs-md .pack-item,
+  body.fs-md .phrase .ko,
+  body.fs-md .stop-desc,
+  body.fs-md .h-meta{font-size:16.5px;line-height:1.65}
+  body.fs-md .step .place,
+  body.fs-md .stop-name,
+  body.fs-md .phrase .jp{font-size:18px}
+
+  body.fs-lg .card-title{font-size:21.5px}
+  body.fs-lg .alert-box p,
+  body.fs-lg .step .desc,
+  body.fs-lg .meal-box,
+  body.fs-lg .bullet li,
+  body.fs-lg .pack-item,
+  body.fs-lg .phrase .ko,
+  body.fs-lg .stop-desc,
+  body.fs-lg .h-meta,
+  body.fs-lg .calc-res{font-size:19px;line-height:1.7}
+  body.fs-lg .step .place,
+  body.fs-lg .stop-name,
+  body.fs-lg .phrase .jp,
+  body.fs-lg .h-name{font-size:20.5px}
+  body.fs-lg .phrase .pr{font-size:15px}
+  body.fs-lg .tab-btn{font-size:14px;padding:10px 2px}
   .calc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
   .calc-row input{flex:1;min-width:120px;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:16px;font-weight:700;font-family:inherit}
   .calc-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -184,7 +206,11 @@
     <div class="hero-top">
       <span class="badge confirm">❄️ 2026 겨울 가족 여행</span>
       <span class="badge">🇯🇵 일본 북해도 · 3박 4일</span>
-      <button class="font-btn" id="font-toggle-btn" type="button">가+ 글씨 크게</button>
+      <div class="font-seg" id="font-seg" role="group" aria-label="글씨 크기">
+        <button type="button" data-fs="sm" class="on">소</button>
+        <button type="button" data-fs="md">중</button>
+        <button type="button" data-fs="lg">대</button>
+      </div>
     </div>
     <h1>북해도 가족 여행 안내서</h1>
     <p class="hero-sub">2026년 12월 17일(목) ~ 12월 20일(일) · 삿포로 · 비에이 · 오타루 · 도카치가와</p>
@@ -873,18 +899,21 @@ document.getElementById('pack-add-form').addEventListener('submit', e => {
 
 renderPackList();
 
-// Big font toggle for parents
-const fontBtn = document.getElementById('font-toggle-btn');
-function applyBigFont(on){
-  document.body.classList.toggle('big-font', on);
-  fontBtn.classList.toggle('on', on);
-  fontBtn.textContent = on ? '가- 기본 글씨' : '가+ 글씨 크게';
+// Font size 3-step selector (소 / 중 / 대)
+function applyFontSize(sz){
+  document.body.classList.remove('fs-sm', 'fs-md', 'fs-lg');
+  document.body.classList.add('fs-' + sz);
+  document.querySelectorAll('#font-seg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.fs === sz);
+  });
 }
-applyBigFont(localStorage.getItem('hk_big_font') === '1');
-fontBtn.addEventListener('click', () => {
-  const next = !document.body.classList.contains('big-font');
-  localStorage.setItem('hk_big_font', next ? '1' : '0');
-  applyBigFont(next);
+applyFontSize(localStorage.getItem('hk_font_size') || 'md');
+document.querySelectorAll('#font-seg button').forEach(b => {
+  b.addEventListener('click', () => {
+    const sz = b.dataset.fs;
+    localStorage.setItem('hk_font_size', sz);
+    applyFontSize(sz);
+  });
 });
 
 // JPY -> KRW quick calculator
