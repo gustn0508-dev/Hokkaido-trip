@@ -504,6 +504,7 @@
         <button type="button" class="calc-chip" data-jpy="5500">5,500엔 (면세 기준)</button>
       </div>
       <div class="calc-res" id="krw-output">1,000엔 ≈ 약 9,000원</div>
+      <div id="rate-status" style="margin-top:6px;font-size:12px;color:var(--muted)">기본 환율 적용 (웹페이지에서 15분마다 자동 갱신)</div>
     </div>
 
     <div class="card">
@@ -984,6 +985,30 @@ document.querySelectorAll('.calc-chip').forEach(ch => {
   ch.addEventListener('click', () => { jpyInp.value = ch.dataset.jpy; calcJpy(); });
 });
 calcJpy();
+
+// Live JPY -> KRW rate (every 15 minutes on web / GitHub Pages)
+const rateStatusEl = document.getElementById('rate-status');
+async function fetchJpyRate(){
+  try{
+    const res = await fetch('https://open.er-api.com/v6/latest/JPY');
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const krwPer1 = data && data.rates && data.rates.KRW;
+    if(krwPer1){
+      const per100 = Math.round(krwPer1 * 100);
+      rateInp.value = per100;
+      calcJpy();
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2,'0');
+      const mm = String(now.getMinutes()).padStart(2,'0');
+      rateStatusEl.textContent = '🟢 실시간 환율 반영됨 (100엔 ≈ ' + per100.toLocaleString() + '원 · ' + hh + ':' + mm + ' 갱신, 15분 주기)';
+    }
+  }catch(_){
+    rateStatusEl.textContent = '기본 환율(100엔=900원) 적용 중 · 직접 수정 가능';
+  }
+}
+fetchJpyRate();
+setInterval(fetchJpyRate, 15 * 60 * 1000);
 </script>
 </body>
 </html>
